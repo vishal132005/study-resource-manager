@@ -1,0 +1,121 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Users</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<div class="max-w-6xl mx-auto p-8">
+
+<h1 class="text-4xl font-bold text-center text-gray-800 mb-10">
+All Users
+</h1>
+
+
+<div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+<% users.forEach(function(user){ %>
+
+<% if(user._id.toString() !== currentUserId.toString()){ %>
+
+
+<div class="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl hover:scale-105 transition duration-300">
+
+
+<img src="/uploads/<%= user.profileImage %>"
+class="w-20 h-20 rounded-full object-cover mb-4">
+
+
+<h2 class="text-xl font-semibold text-gray-800">
+<%= user.name %>
+</h2>
+
+
+<p class="text-gray-600 mt-2 mb-4">
+<%= user.bio || "No bio available" %>
+</p>
+
+
+<%
+
+let connection = requests.find(r =>
+
+(r.fromUser.toString() === currentUserId.toString() && r.toUser.toString() === user._id.toString())
+
+||
+
+(r.toUser.toString() === currentUserId.toString() && r.fromUser.toString() === user._id.toString())
+
+);
+
+%>
+
+
+<div class="flex gap-3">
+
+
+<a href="/user/<%= user._id %>" class="w-full">
+
+<button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">
+
+View Profile
+
+</button>
+
+</a>
+
+
+
+<% if(!connection){ %>
+
+<a href="/send-request/<%= user._id %>" class="w-full">
+
+<button class="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg">
+
+Connect
+
+</button>
+
+</a>
+
+<% } else if(connection.status === "pending"){ %>
+
+<button class="w-full bg-yellow-400 text-white py-2 rounded-lg cursor-not-allowed">
+
+Request Sent
+
+</button>
+
+<% } else if(connection.status === "accepted"){ %>
+
+<button class="w-full bg-gray-400 text-white py-2 rounded-lg cursor-not-allowed">
+
+Connected
+
+</button>
+
+<% } %>
+
+
+</div>
+
+
+</div>
+
+
+<% } %>
+
+<% }) %>
+
+
+</div>
+
+</div>
+
+</body>
+</html>

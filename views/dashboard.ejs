@@ -1,0 +1,186 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<!-- Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<!-- Navbar -->
+<nav class="bg-gradient-to-r from-indigo-600 to-purple-600 p-4 flex justify-between items-center text-white shadow-lg">
+
+<h1 class="text-2xl font-bold flex items-center gap-2">
+    ⚡ SkillSwap
+</h1>
+
+<div class="flex gap-4">
+
+<a href="/profile">
+<button class="bg-white text-purple-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-200 transition">
+Profile
+</button>
+</a>
+
+<a href="/logout">
+<button class="bg-red-500 px-4 py-2 rounded-lg font-semibold hover:bg-red-600 transition">
+Logout
+</button>
+</a>
+
+</div>
+
+</nav>
+
+
+<!-- Main -->
+<div class="p-10">
+
+<h2 class="text-3xl font-bold text-gray-800 mb-8">
+Welcome back 👋
+</h2>
+
+
+
+<!-- Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+
+
+<!-- Add Skill -->
+<div class="bg-white p-6 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+<div class="text-blue-500 mb-3">
+<i data-lucide="plus-circle" class="w-10 h-10"></i>
+</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Add Skill
+</h3>
+
+<p class="text-gray-500 mb-4">
+Share your skills with community.
+</p>
+
+<a href="/add-skill">
+<button class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+Add Skill
+</button>
+</a>
+
+</div>
+
+
+
+<!-- Browse -->
+<div class="bg-white p-6 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+<div class="text-purple-500 mb-3">
+<i data-lucide="search" class="w-10 h-10"></i>
+</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Browse Skills
+</h3>
+
+<p class="text-gray-500 mb-4">
+Find new skills to learn.
+</p>
+
+<a href="/browse">
+<button class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition">
+Browse
+</button>
+</a>
+
+</div>
+
+
+
+<!-- Requests -->
+<div class="bg-white p-6 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+<div class="text-green-500 mb-3">
+<i data-lucide="send" class="w-10 h-10"></i>
+</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Requests
+</h3>
+
+<p class="text-gray-500 mb-4">
+View skill requests.
+</p>
+
+<a href="/requests">
+<button class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition">
+View Requests
+</button>
+</a>
+
+</div>
+
+
+
+<!-- Users -->
+<div class="bg-white p-6 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+<div class="text-orange-500 mb-3">
+<i data-lucide="users" class="w-10 h-10"></i>
+</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Users
+</h3>
+
+<p class="text-gray-500 mb-4">
+Explore users.
+</p>
+
+<a href="/users">
+<button class="w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 transition">
+View Users
+</button>
+</a>
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- Activity Section -->
+<div class="mt-10 bg-white p-6 rounded-2xl shadow">
+
+<h3 class="text-xl font-bold mb-4">
+Recent Activity
+</h3>
+
+<p class="text-gray-500">
+No recent activity yet.
+</p>
+
+</div>
+
+
+
+</div>
+
+
+<script>
+lucide.createIcons();
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="bg-gray-100">
+
+
+    <!-- Navbar -->
+    <nav
+        class="bg-gradient-to-r from-indigo-500 to-purple-600 p-4 flex justify-between items-center text-white shadow-lg">
+
+        <h1 class="text-2xl font-bold">
+            My Profile
+        </h1>
+
+        <a href="/dashboard">
+            <button class="bg-white text-purple-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-200 transition">
+                Dashboard
+            </button>
+        </a>
+
+    </nav>
+
+
+
+    <!-- Profile Card -->
+    <div class="flex justify-center items-center mt-12">
+
+        <div class="bg-white p-8 rounded-2xl shadow-2xl w-96">
+
+
+            <!-- Profile Icon -->
+            <div class="flex justify-center mb-4">
+
+                <div
+                    class="w-24 h-24 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white text-3xl font-bold">
+                    <img src="/uploads/<%= user.profileImage %>" width="120">
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Name -->
+            <div class="mb-4">
+
+                <p class="text-gray-500 text-sm">
+                    Name
+                </p>
+
+                <p class="text-xl font-semibold text-gray-800">
+                    <%= user.name %>
+                </p>
+
+            </div>
+
+
+
+            <!-- Email -->
+            <div class="mb-4">
+
+                <p class="text-gray-500 text-sm">
+                    Email
+                </p>
+
+                <p class="text-xl font-semibold text-gray-800">
+                    <%= user.email %>
+                </p>
+
+            </div>
+
+
+
+            <!-- Bio -->
+            <div class="mb-6">
+
+                <p class="text-gray-500 text-sm">
+                    Bio
+                </p>
+
+                <p class="text-gray-800">
+                    <%= user.bio %>
+                </p>
+
+            </div>
+
+            <h3>Connections: <%= connections %></h3>
+
+
+            <!-- Buttons -->
+            <div class="space-y-3">
+
+
+                <a href="/edit-profile">
+
+                    <button
+                        class="w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-indigo-600 hover:scale-105 transition duration-300">
+
+                        Edit Profile
+
+                    </button>
+
+                </a>
+
+
+
+                <a href="/dashboard">
+
+                    <button
+                        class="w-full bg-gray-200 text-gray-700 py-2 rounded-lg font-semibold hover:bg-gray-300 transition duration-300">
+
+                        Back to Dashboard
+
+                    </button>
+
+                </a>
+
+
+            </div>
+
+
+
+        </div>
+         
+ 
+
+    </div>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Users with this skill</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+
+<!-- Navbar -->
+<nav class="bg-gradient-to-r from-indigo-600 to-purple-600 p-4 text-white shadow">
+
+<h1 class="text-2xl font-bold">
+Users with this Skill
+</h1>
+
+</nav>
+
+
+
+<!-- Main -->
+<div class="p-10">
+
+<h2 class="text-3xl font-bold text-gray-800 mb-8">
+People you can connect with 🤝
+</h2>
+
+
+
+<!-- Users Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+
+
+<% skills.forEach(skill => { %>
+
+
+<!-- IMPORTANT CHECK -->
+<% if(skill.user){ %>
+
+
+
+<div class="bg-white p-6 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-1 transition duration-300 text-center">
+
+
+
+<!-- Profile Image -->
+<% if(skill.user.profileImage){ %>
+
+<img 
+src="/uploads/<%= skill.user.profileImage %>" 
+class="w-24 h-24 mx-auto rounded-full object-cover border-4 border-indigo-500 mb-4"
+>
+
+<% } else { %>
+
+<img 
+src="/default.png"
+class="w-24 h-24 mx-auto rounded-full object-cover border-4 border-gray-400 mb-4"
+>
+
+<% } %>
+
+
+
+<!-- Name -->
+<h3 class="text-xl font-semibold text-gray-800 mb-2">
+
+<%= skill.user.name %>
+
+</h3>
+
+
+
+<!-- Button -->
+<a href="/user/<%= skill.user._id %>">
+
+<button class="bg-indigo-500 text-white px-6 py-2 rounded-lg hover:bg-indigo-600 hover:scale-105 transition">
+
+View Profile
+
+</button>
+
+</a>
+
+
+
+</div>
+
+
+
+<% } %>
+
+
+
+<% }) %>
+
+
+
+</div>
+
+</div>
+
+
+</body>
+
+</html>

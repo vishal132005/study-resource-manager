@@ -1,0 +1,96 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="bg-gradient-to-r from-purple-500 to-indigo-600 h-screen flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-96">
+
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+            Create Account
+        </h2>
+
+
+        <!-- IMPORTANT enctype added -->
+        <form action="/register" method="POST" enctype="multipart/form-data" class="space-y-4">
+
+
+            <!-- Profile Image -->
+            <input 
+                type="file" 
+                name="profileImage"
+                class="w-full"
+            >
+
+
+            <!-- Name -->
+            <input 
+                type="text" 
+                name="name" 
+                placeholder="Enter Name"
+                required
+                class="w-full px-4 py-2 border rounded-lg"
+            >
+
+
+            <!-- Email -->
+            <input 
+                type="email" 
+                name="email" 
+                placeholder="Enter Email"
+                required
+                class="w-full px-4 py-2 border rounded-lg"
+            >
+
+
+            <!-- Password -->
+            <input 
+                type="password" 
+                name="password" 
+                placeholder="Enter Password"
+                required
+                class="w-full px-4 py-2 border rounded-lg"
+            >
+
+
+            <!-- Bio -->
+            <textarea
+                name="bio"
+                placeholder="Enter your bio"
+                class="w-full px-4 py-2 border rounded-lg"
+            ></textarea>
+
+
+
+            <!-- Register Button -->
+            <button 
+                type="submit"
+                class="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white py-2 rounded-lg font-semibold"
+            >
+                Register
+            </button>
+
+
+        </form>
+
+
+
+        <p class="text-center text-gray-500 mt-4 text-sm">
+            Already have an account?
+            <a href="/login" class="text-purple-600 font-semibold hover:underline">
+                Login
+            </a>
+        </p>
+
+    </div>
+
+</body>
+
+</html>

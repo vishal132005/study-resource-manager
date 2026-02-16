@@ -1,0 +1,19 @@
+<h1>Requests</h1>
+
+<ul>
+
+<% requests.forEach(r => { %>
+
+<li>
+
+<%= r.fromUser.name %>
+
+<a href="/accept/<%= r._id %>">Accept</a>
+
+<a href="/reject/<%= r._id %>">Reject</a>
+
+</li>
+
+<% }) %>
+
+</ul>
